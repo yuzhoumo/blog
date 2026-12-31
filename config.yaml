@@ -9,6 +9,25 @@ params:
 
   navtitle: joemo.dev
 
+  social:
+    - name: LinkedIn
+      icon: linkedin
+      url: https://linkedin.com/in/yuzhoumo
+
+    - name: GitHub
+      icon: github
+      url: https://github.com/yuzhoumo
+
+    - name: Twitter
+      icon: x
+      url: https://twitter.com/jo3_mo
+
+    - name: Signal
+      icon: signal
+      tooltip: panda.1337
+      qr: /img/signal-qr.svg
+      url: https://signal.me/#eu/fSI06bZj4RdDUGCPo-NVS79X0emaHeeU_4Rc9R1niFXMEc11gkZD8ZLBduGjO4OB
+
 menu:
   main:
     - name: about

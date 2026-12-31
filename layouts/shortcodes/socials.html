@@ -1,0 +1,15 @@
+<p class="socials">
+  {{ range .Site.Params.social }}
+    <span>
+      <a href="{{ .url }}"{{ if .tooltip }} aria-describedby="{{ .icon }}-tip"{{ end }} target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          {{ partial (printf "icons/%s.html" .icon) }}
+        </svg> {{ lower .name }}</a>
+      {{ if .tooltip }}
+        <span class="tooltip" id="{{ .icon }}-tip" role="tooltip">
+          <img src="{{ .qr }}" alt="">{{ .tooltip }}
+        </span>
+      {{ end }}
+    </span>
+  {{ end }}
+</p>

@@ -12,3 +12,5 @@ Computer Science at [UC Berkeley](https://www.berkeley.edu/)
 
 This website is primarily a place for me to organize my thoughts and share
 what I'm working on. Feel free to look around, and enjoy your stay!
+
+{{< socials >}}
