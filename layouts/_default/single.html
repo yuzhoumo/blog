@@ -1,41 +1,11 @@
 {{ define "main" }}
-<main>
-  <article>
-    <div>
-      <h1 class="page-title">{{ .Title }}</h1>
-      <div class="meta">
-        {{ if isset .Params "date" }}
-          Posted on {{ dateFormat "Jan 2, 2006" .Date }}{{ end }}
-        {{ if .Draft }}
-          <span class="draft-label">DRAFT</span>
-        {{ end }}
-      </div>
-    </div>
-    {{ if isset .Params "tldr" }}
-    <div class="tldr">
-      <strong>tl;dr:</strong>
-      {{ .Params.tldr }}
-    </div>{{ end }}
-
-    <section class="body">
-      {{ .Content }}
-    </section>
-
-    <div class="post-tags">
-      {{ if ne .Type "page" }}
-      {{ if gt .Params.tags 0 }}
-      <nav class="nav tags">
-        <ul class="tags">
-          {{ range .Params.tags }}
-          <li>
-            <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
-          </li>
-          {{ end }}
-        </ul>
-      </nav>
-      {{ end }}
-      {{ end }}
-    </div>
-  </article>
-</main>
+  {{ if not .Date.IsZero }}
+    <p class="meta">Posted on <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ if .Draft }} (draft){{ end }}</p>
+  {{ end }}
+  {{ .Content }}
+  {{ with .GetTerms "tags" }}
+    <nav class="tags" aria-label="Tags">
+      {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+    </nav>
+  {{ end }}
 {{ end }}

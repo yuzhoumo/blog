@@ -1,11 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-  {{- partial "header.html" . -}}
-  <body>
-    <div class="content">
-      {{- partial "head.html" . -}}
-      {{- block "main" . }}{{- end }}
-      {{- partial "footer.html" . -}}
-    </div>
-  </body>
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}{{ if not .IsHome }} - {{ lower .Title }}{{ end }}</title>
+  {{ $description := site.Params.description }}
+  {{ if .IsPage }}{{ $description = .Summary | plainify | htmlUnescape }}{{ end }}
+  <meta name="description" content="{{ .Description | default $description }}">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{ end }}
+  {{ template "_internal/opengraph.html" . }}
+  {{ template "_internal/twitter_cards.html" . }}
+  {{ with resources.Get "theme.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
+  {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+</head>
+<body>
+  <header>
+    <div class="brand"><a href="{{ site.Home.RelPermalink }}">{{ site.Params.navtitle }}</a></div>
+    <nav>
+      {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a> {{ end }}
+      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M21 13A9.05 9.05 0 1 1 11 3A8 8 0 0 0 21 13Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/>
+          </g>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <h1>{{ .Title }}</h1>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer>© {{ now.Year }} {{ site.Copyright }}</footer>
+</body>
 </html>

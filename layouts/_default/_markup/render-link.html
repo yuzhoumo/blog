@@ -1,9 +1,1 @@
-<a
-  href="{{ .Destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}
-  {{ if and ( site.Params.OpenLinksInNewTab )
-            ( strings.HasPrefix .Destination "http" )
-  }}
-    rel="noopener"
-    target="_blank"
-  {{ end }}
->{{ .Text }}</a>
+<a href="{{ .Destination }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if hasPrefix .Destination "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>{{- /* Trim trailing whitespace. */ -}}
