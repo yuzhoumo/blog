@@ -15,8 +15,8 @@ menu:
       url: /
       weight: 1
 
-    - name: posts
-      url: /posts/
+    - name: blog
+      url: /blog/
       weight: 2
 
     - name: projects

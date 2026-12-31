@@ -10,8 +10,12 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  {{ with .OutputFormats.Get "rss" }}
-    <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{ $feed := (site.GetPage "/posts").OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ $feed.Permalink }}" title="{{ site.Title }} - blog posts">
+  {{ if eq .Kind "term" }}
+    {{ with .OutputFormats.Get "rss" }}
+      <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Title }}">
+    {{ end }}
   {{ end }}
   {{ template "_internal/opengraph.html" . }}
   {{ template "_internal/twitter_cards.html" . }}
@@ -38,6 +42,12 @@
     <h1>{{ .Title }}</h1>
     {{ block "main" . }}{{ end }}
   </main>
-  <footer>© {{ now.Year }} {{ site.Copyright }}</footer>
+  <footer>
+    © {{ now.Year }} {{ site.Copyright }} ·
+    <a href="{{ $feed.RelPermalink }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="5" cy="19" r="2.5"/>
+      <path d="M3 10a11 11 0 0 1 11 11M3 3a18 18 0 0 1 18 18" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg> RSS feed</a>
+  </footer>
 </body>
 </html>
