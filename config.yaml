@@ -1,6 +1,5 @@
 baseurl: https://joemo.dev/
-languageCode: en-us
-paginate: 3
+locale: en-us
 title: Joe (Yuzhou) Mo
 copyright: Joe (Yuzhou) Mo
 enableRobotsTXT: true
